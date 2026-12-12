@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_gpu">GPU 加速</string>
+    <string name="settings_gpu_on">已开启。若手机在 iOS 启动时重启，将自动关闭。</string>
+    <string name="settings_gpu_off">已关闭。iOS 由处理器绘制画面。</string>
+    <string name="settings_gpu_risky">此芯片默认关闭：其 GPU 曾导致手机重启。开启前请先保存数据。</string>
+    <string name="settings_gpu_tripped">已关闭：GPU 绘制时手机发生了重启。</string>
+</resources>

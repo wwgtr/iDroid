@@ -94,7 +94,8 @@ final class Gpu {
     static List<String> start(Context c, File home, PhoneDisplay display) {
         String libs = c.getApplicationInfo().nativeLibraryDir;
         File host = new File(libs, HOST);
-        if (!host.exists() || new File(home, "no-gpu").exists()) return Collections.emptyList();
+        if (!host.exists() || new File(home, "no-gpu").exists() || !GpuGuard.enabled(c))
+            return Collections.emptyList();
         File dir = new File(home, "gpu"), log = new File(home, "gpu-host.log");
         new File(dir, "tmp").mkdirs();
         try {
@@ -109,6 +110,7 @@ final class Gpu {
             log.delete();
             boolean watch = Device.current(c) == Device.WATCH;
             boolean stuck = false;
+            GpuGuard.arm(c);
             for (int pass = 0; pass < (watch ? 2 : 1) && !stuck; pass++)
             for (boolean turnip : drivers(c, home)) {
                 boolean small = pass == 1;
@@ -143,6 +145,7 @@ final class Gpu {
                     Log.i(TAG, "the GPU's host is up (" + (turnip ? "Turnip" : "the device's driver")
                             + (small ? ", for the apps alone" : "") + ")");
                     remember(c, home, turnip);
+                    GpuGuard.disarmLater(c);
                     List<String> o = options(c, home);
                     if (small) Collections.addAll(o, "--gpu-not", "backboardd");
                     return o;
@@ -152,8 +155,10 @@ final class Gpu {
                 // One that has not ended may still hold the socket: no other is tried.
                 if (!ended) { stuck = true; break; }
             }
+            GpuGuard.disarm(c);
             Log.w(TAG, "no GPU's host (files/gpu-host.log): drawing on the CPU");
         } catch (IOException | InterruptedException e) {
+            GpuGuard.disarm(c);
             Log.w(TAG, "no GPU's host: drawing on the CPU", e);
         }
         return Collections.emptyList();

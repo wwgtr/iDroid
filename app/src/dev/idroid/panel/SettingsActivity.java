@@ -216,6 +216,19 @@ public final class SettingsActivity extends Activity {
         bar.leftMargin = bar.rightMargin = dp(16);
         bar.bottomMargin = dp(12);
         g.addView(brightness, bar);
+        if (new java.io.File(getApplicationInfo().nativeLibraryDir, Gpu.HOST).exists()) {
+            boolean on = GpuGuard.enabled(this);
+            int detail = GpuGuard.tripped(this) ? R.string.settings_gpu_tripped
+                    : GpuGuard.optIn() ? R.string.settings_gpu_risky
+                    : on ? R.string.settings_gpu_on : R.string.settings_gpu_off;
+            LinearLayout accel = group(null);
+            ui.switchRow(accel, getString(R.string.settings_gpu), getString(detail), on,
+                    (button, checked) -> {
+                        GpuGuard.setEnabled(this, checked);
+                        button.post(this::render);
+                    });
+            ui.footer(accel, current.words(getString(R.string.display_next_boot)));
+        }
         if (Gpu.carriesTurnip(this)) {
             Gpu.TurnipMode mode = Gpu.TurnipMode.current(this);
             LinearLayout gpu = group(null);
@@ -457,6 +470,8 @@ public final class SettingsActivity extends Activity {
         else s.append("- Hardware: ").append(Build.HARDWARE).append('\n');
         s.append("- Android: ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
         s.append("- ROM: ").append(Build.DISPLAY).append('\n');
+        s.append("- GPU acceleration: ").append(GpuGuard.enabled(c) ? "on" : "off")
+                .append(GpuGuard.tripped(c) ? " (turned off after a restart)" : "").append('\n');
         s.append("- Kernel: ").append(Setup.kernelRelease()).append('\n');
         s.append("- Memory: ").append(Setup.bytes(Setup.totalMemory(c))).append('\n');
         Setup.CpuCheck cpu = Setup.checkCpu();

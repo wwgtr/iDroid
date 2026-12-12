@@ -96,6 +96,11 @@ GPU, give its tracking issue a 👍 or write in
 [Discussions](https://github.com/tiann/iDroid/discussions/categories/ideas), rather than opening
 an issue.
 
+**Dimensity 7300 (MT6878, Mali-G615 MC2), e.g. Tecno Camon 40 Pro 5G.** GPU rendering is off by
+default: it has restarted a phone with this chip (#945). Settings → GPU acceleration turns it on;
+on any chip, a restart of the phone in the first 90 seconds of GPU drawing turns it off again.
+Not yet tested on a Camon 40 Pro 5G.
+
 ## The signing key
 
 The project's signing key stays private: any APK signed with it installs as an update over the

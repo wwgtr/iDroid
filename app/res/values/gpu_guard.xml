@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_gpu">GPU acceleration</string>
+    <string name="settings_gpu_on">On. Turns off by itself if the phone restarts while iOS starts.</string>
+    <string name="settings_gpu_off">Off. iOS draws on the processor.</string>
+    <string name="settings_gpu_risky">Off by default on this chip: its GPU has restarted phones. Save your work before turning it on.</string>
+    <string name="settings_gpu_tripped">Turned off: the phone restarted while the GPU was drawing.</string>
+</resources>

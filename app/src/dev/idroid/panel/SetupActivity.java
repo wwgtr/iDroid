@@ -355,7 +355,11 @@ public final class SetupActivity extends Activity {
         int what = gpu == Gpu.Probe.YES ? R.string.gpu_ok : gpu == Gpu.Probe.APPS ? R.string.gpu_apps
                 : gpu == Gpu.Probe.NO_HOST ? R.string.gpu_no_host : R.string.gpu_refused;
         item(R.string.gpu_title, getString(what), gpu == Gpu.Probe.YES || gpu == Gpu.Probe.APPS ? GREEN : AMBER);
-        if (gpu != Gpu.Probe.YES && gpu != Gpu.Probe.APPS) {
+        boolean usable = gpu == Gpu.Probe.YES || gpu == Gpu.Probe.APPS;
+        if (usable && !GpuGuard.enabled(this))
+            text(body, getString(GpuGuard.tripped(this) ? R.string.settings_gpu_tripped
+                    : GpuGuard.optIn() ? R.string.settings_gpu_risky : R.string.settings_gpu_off), 14, GREY);
+        if (!usable) {
             String detail = Gpu.probeDetail(this, gpu);
             text(body, detail, 14, GREY);
             Button copy = button(body, getString(R.string.gpu_copy), null);
@@ -424,7 +428,8 @@ public final class SetupActivity extends Activity {
                 }
             });
         String vendor = Build.MANUFACTURER.toLowerCase(Locale.ROOT);
-        for (String m : new String[] {"xiaomi", "redmi", "huawei", "honor", "oppo", "vivo", "realme", "oneplus", "meizu"})
+        for (String m : new String[] {"xiaomi", "redmi", "huawei", "honor", "oppo", "vivo", "realme", "oneplus", "meizu",
+                "tecno", "infinix", "itel"})
             if (vendor.contains(m)) {
                 text(body, getString(R.string.vendor_hint), 13, GREY);
                 break;
