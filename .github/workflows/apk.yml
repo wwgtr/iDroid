@@ -154,6 +154,8 @@ jobs:
 
       - name: APK
         run: |
+          # A copy of the repository may carry no tags: take the original's, for the version.
+          git describe --tags --match 'v[0-9]*' >/dev/null 2>&1 || git fetch -q --tags https://github.com/tiann/iDroid.git
           scripts/build-apk.sh | tee build/apk.log
           # Every part is in it: build-apk.sh only warns about a missing one.
           if grep '^build-apk.sh: no' build/apk.log; then exit 1; fi
